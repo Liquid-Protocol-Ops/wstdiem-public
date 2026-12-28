@@ -9,14 +9,16 @@ The test scorecard, per-test traces and the keeper's off-chain day reports are k
 |---|---|
 | [wstDIEM vault yield](https://dune.com/mogcapital/wstdiem-vault-yield) | Yield routed into the vault, realized APR, vault stake, principal flows |
 | [Keeper performance & yield optimization](https://dune.com/mogcapital/wstdiem-keeper-performance-yield-optimization) | Revenue per DIEM, compounding cost, swap routes |
-| [Pooled DIEM vaults compared](https://dune.com/mogcapital/pooled-diem-vaults-compared) | wstDIEM vs Diempool sDIEM vs the AntSeed DIEM pool: stake, revenue, net APR to holders |
+| [Pooled DIEM vaults compared](https://dune.com/mogcapital/pooled-diem-vaults-compared) | wstDIEM vs Diempool sDIEM, the AntSeed DIEM pool and Agent Zero (A0T): stake, revenue, net APR to holders |
 
 ## Queries
 
 | ID | What it computes |
 |---|---|
 | [9036973](https://dune.com/queries/9036973) | Share price (DIEM per wstDIEM) and net APY to holders: 7d, 30d, since launch |
-| [9036967](https://dune.com/queries/9036967) / [9036968](https://dune.com/queries/9036968) | Inference earnings by venue (Surplus, AntSeed): daily, and 7d / 30d / lifetime |
+| [9065946](https://dune.com/queries/9065946) | Earnings per credit, daily (the canonical figure): the vault's own sales on Surplus, Gondola and AntSeed, $ per credit, gross APR, 7-day averages |
+| [9036967](https://dune.com/queries/9036967) / [9036968](https://dune.com/queries/9036968) | Inference earnings by venue (Surplus, Gondola, AntSeed): daily, and 7d / 30d / lifetime |
+| [9369291](https://dune.com/queries/9369291) | Gondola payouts to the keeper, one row per payout |
 | [9036974](https://dune.com/queries/9036974) | Withdrawal queue: every redemption request and its status |
 | [8922808](https://dune.com/queries/8922808) | Route Yield transactions: yield, stake before, event APR, price, value |
 | [8922812](https://dune.com/queries/8922812) | Vault DIEM flows and running stake |
