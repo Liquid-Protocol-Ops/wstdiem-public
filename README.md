@@ -30,23 +30,24 @@ there is no withdrawal fee. Withdrawals go through a redeem queue and take about
 | Surplus adapter (`routeYield`) | [`0x91b3E39Ef6335D97876AdB4448A998c7cbD3885F`](https://basescan.org/address/0x91b3E39Ef6335D97876AdB4448A998c7cbD3885F) |
 | DIEM | [`0xF4d97F2da56e8c3098f3a8D538DB630A2606a024`](https://basescan.org/address/0xF4d97F2da56e8c3098f3a8D538DB630A2606a024) |
 
-## How it compares (Dune, 30 days to 2026-12-27)
+## How it compares (Dune, 30 days to 2026-12-28)
 
 | Pool | DIEM staked | Net APR to holders, 30d | Net $ per staked DIEM per day, 30d |
 |---|---|---|---|
-| **wstDIEM** | 221.5 | **10.12%** | **$0.560** |
-| AntSeed DIEM pool | 480.3 | 7.41% | $0.411 |
-| Diempool sDIEM | 301.8 | 5.46% | $0.303 |
-| Agent Zero (A0T) | 1,201.4 | 5.16% | $0.286 |
-| Super Seeder (SEED) | not published | not measurable | not measurable |
+| Super Seeder (SEED) | 490.5 * | 10.52% * | $0.587 * |
+| **wstDIEM** | 221.6 | **10.08%** | **$0.563** |
+| AntSeed DIEM pool | 452.7 | 7.36% | $0.411 |
+| Diempool sDIEM | 301.8 | 6.19% | $0.345 |
+| Agent Zero (A0T) | 1,201.4 | 5.13% | $0.286 |
 
 Net APR counts only inference sales paid on-chain, after each pool's fees. Over 30 days wstDIEM paid holders
-36% more per staked DIEM than the AntSeed pool and 85% more than Diempool.
+37% more per staked DIEM than the AntSeed pool and 63% more than Diempool.
 
-Super Seeder is not a vault. It sells individual stakers' own Venice keys through one AntSeed seller and pays
-them 85% of each sale, after AntSeed's 4% fee and gas, in its SEED token. It sold about $170 a day over the 7 days to
-2026-12-27 ([query 9410605](https://dune.com/queries/9410605)). It doesn't publish how much DIEM backs those
-keys, so it has no per-DIEM or APR figure here.
+\* Super Seeder is not a vault. It sells individual stakers' own Venice keys through one AntSeed seller and pays
+them 85% of each sale, after AntSeed's 4% fee and gas, in its SEED token rather than USDC. Its DIEM is the DIEM on
+all participants' keys that day, from [its own feed](https://super-seeder.com/live/capacity.json); the figure
+shown is the latest day's. Its sales are read on-chain ([query 9410605](https://dune.com/queries/9410605)) and can
+include a small share sold from sellers' USD balances, so its figures may be slightly high.
 
 The share price is 1.0448 DIEM per wstDIEM (2026-12-28): a net 13.9% a year over the last 30 days and 8.3% a year
 since launch. Live numbers are on the [wstDIEM](https://dune.com/mogcapital/wstdiem) and

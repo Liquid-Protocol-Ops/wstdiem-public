@@ -32,7 +32,7 @@ The test scorecard, per-test traces and the keeper's off-chain day reports are k
 | [8923911](https://dune.com/queries/8923911) | Yield funnel: lifetime, 30 days, 7 days |
 | [8929099](https://dune.com/queries/8929099) | Pooled DIEM: daily stake, revenue and $ per DIEM, per pool (materialized as `dune.mogcapital.result_pooled_diem_daily`) |
 | [8929113](https://dune.com/queries/8929113) | Pooled DIEM: scorecard (last full day, 7 days, 30 days) |
-| [9410605](https://dune.com/queries/9410605) | Super Seeder: daily AntSeed sales and its sellers' share |
+| [9410605](https://dune.com/queries/9410605) | Super Seeder: daily AntSeed sales, DIEM on its participants' keys, its sellers' share (materialized as `dune.mogcapital.result_super_seeder_daily`) |
 | [8929120](https://dune.com/queries/8929120) | Pooled DIEM: each pool's share of all staked DIEM |
 | [8939496](https://dune.com/queries/8939496) | Pooled DIEM: net APR to holders per pool, 7 and 30 days |
 | [8939523](https://dune.com/queries/8939523) | Pooled DIEM: wstDIEM's lead over each pool, in APR points |
@@ -50,7 +50,7 @@ The pooled-DIEM table and queries refresh daily between 01:00 and 02:00 UTC.
 - **Agent Zero (A0T)** is not a DIEM vault: its A0T stakers get the credit, and only what they resell on
   Gondola is counted.
 - **Super Seeder** (added 2026-12-30) is not a vault either: it sells stakers' own Venice keys on AntSeed and
-  pays them 85% of each sale, after AntSeed's fee and gas, in SEED. Only its sales are shown, because it does
-  not publish how much DIEM backs the keys.
+  pays them 85% of each sale, after AntSeed's fee and gas, in SEED. Its DIEM is the DIEM on all participants' keys
+  each day, from its own feed (`super-seeder.com/live/capacity.json`, self-reported, 45 days kept).
 - **Counted when paid:** sales count on the day the market pays USDC on-chain, which can be hours or days
   after the sale, so read the 7-day and 30-day figures rather than single days.
