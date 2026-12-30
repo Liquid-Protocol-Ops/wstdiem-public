@@ -7,9 +7,9 @@ The test scorecard, per-test traces and the keeper's off-chain day reports are k
 
 | Dashboard | What it shows |
 |---|---|
-| [wstDIEM vault yield](https://dune.com/mogcapital/wstdiem-vault-yield) | Yield routed into the vault, realized APR, vault stake, principal flows |
-| [Keeper performance & yield optimization](https://dune.com/mogcapital/wstdiem-keeper-performance-yield-optimization) | Revenue per DIEM, compounding cost, swap routes |
-| [Pooled DIEM vaults compared](https://dune.com/mogcapital/pooled-diem-vaults-compared) | wstDIEM vs Diempool sDIEM, the AntSeed DIEM pool and Agent Zero (A0T): stake, revenue, net APR to holders |
+| [wstDIEM](https://dune.com/mogcapital/wstdiem) | Earnings per credit, daily earnings by market, net APY, share price, withdrawals |
+| [DIEM vaults compared](https://dune.com/mogcapital/diem-vaults) | wstDIEM vs Diempool sDIEM, the AntSeed DIEM pool, Agent Zero (A0T) and Super Seeder: stake, revenue, net APR to holders |
+| [wstDIEM calculator](https://dune.com/mogcapital/wstdiem-calculator) | What a deposit earned since a given day, and a projection |
 
 ## Queries
 
@@ -32,6 +32,7 @@ The test scorecard, per-test traces and the keeper's off-chain day reports are k
 | [8923911](https://dune.com/queries/8923911) | Yield funnel: lifetime, 30 days, 7 days |
 | [8929099](https://dune.com/queries/8929099) | Pooled DIEM: daily stake, revenue and $ per DIEM, per pool (materialized as `dune.mogcapital.result_pooled_diem_daily`) |
 | [8929113](https://dune.com/queries/8929113) | Pooled DIEM: scorecard (last full day, 7 days, 30 days) |
+| [9410605](https://dune.com/queries/9410605) | Super Seeder: daily AntSeed sales and its sellers' share |
 | [8929120](https://dune.com/queries/8929120) | Pooled DIEM: each pool's share of all staked DIEM |
 | [8939496](https://dune.com/queries/8939496) | Pooled DIEM: net APR to holders per pool, 7 and 30 days |
 | [8939523](https://dune.com/queries/8939523) | Pooled DIEM: wstDIEM's lead over each pool, in APR points |
@@ -46,3 +47,10 @@ The pooled-DIEM table and queries refresh daily between 01:00 and 02:00 UTC.
   capture ratio (about 0.94 since the operator fee went to 0% on 2026-10-22; about 0.89 before); for
   Diempool and the AntSeed pool it is 90%, after each one's 10% fee. AntSeed stakers also get ANTS
   emissions, which are restricted and unpriced, so they are not counted.
+- **Agent Zero (A0T)** is not a DIEM vault: its A0T stakers get the credit, and only what they resell on
+  Gondola is counted.
+- **Super Seeder** (added 2026-12-30) is not a vault either: it sells stakers' own Venice keys on AntSeed and
+  pays them 85% of each sale, after AntSeed's fee and gas, in SEED. Only its sales are shown, because it does
+  not publish how much DIEM backs the keys.
+- **Counted when paid:** sales count on the day the market pays USDC on-chain, which can be hours or days
+  after the sale, so read the 7-day and 30-day figures rather than single days.
